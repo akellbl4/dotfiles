@@ -31,9 +31,13 @@ is:
 > 🤖 **<model> responding on behalf of <user>**
 ```
 
-- Use the verified public name of the model that wrote the comment, and the
-  user's name or GitHub login. If the harness does not expose a model name,
-  use the harness name. Do not guess.
+- Use the human-readable name of the model that wrote the comment, as reported
+  by the harness, runtime info, or model catalog, and the user's name or
+  GitHub login. Treat models reported by the harness as public by default; do
+  not omit or replace a known model name because it is newer than your
+  training cutoff or unfamiliar.
+- Use the harness name alone only when the harness does not expose a model
+  name. Do not guess or substitute another model's name.
 - The line starts with the robot emoji. Keep the attribution inside the note
   and the comment itself outside it, after one blank line.
 - Do not add a horizontal rule, Setext underline, heading, signature footer,

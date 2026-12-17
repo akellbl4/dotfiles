@@ -179,7 +179,7 @@ Tokens are stored in `/Users/agent/.config/github-tokens/<owner>`, readable only
 
 ### Agent skills
 
-`skills/` holds the skills for every AI coding tool, adapted from [tstack](https://github.com/t3dotgg/tstack) (MIT, [`skills/LICENSE`](skills/LICENSE)). Each skill folder is symlinked into two places, so edits here apply right away:
+`skills/` holds the skills for every AI coding tool, adapted from [tstack](https://github.com/t3dotgg/tstack) at `b4260d8` (MIT, [`skills/LICENSE`](skills/LICENSE)). Each skill folder is symlinked into two places, so edits here apply right away:
 
 | Folder | Read by |
 | --- | --- |
@@ -190,17 +190,18 @@ Tool-specific folders such as `~/.codex/skills/` or `~/.cursor/skills/` are left
 
 | Skill | Say | What it does |
 | --- | --- | --- |
-| `full-send` | "full send" | Takes a change all the way to a merged PR unattended: proves it, reviews it, files it, babysits it, merges it |
-| `full-push` | "full push" | Same as `full-send`, but stops when the PR is ready for you to merge |
+| `full-send` | "full send" | Takes a change all the way to a merged PR unattended: proves it, files it, babysits it, merges it |
+| `full-push` | "full push" | Same as `full-send`, but stops when the PR is ready for you to merge, and turns the PR back into a WIP draft when you push back |
 | `council` | "council" | Gets review from three models from different providers and loops until they agree |
 | `review-loop` | "review loop" | Reviews a change with GPT Sol in a loop until both agents agree |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes |
 | `takeover` | "take over" | Finishes someone else's PR, branch or agent thread and keeps their credit |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots and fixes the real findings |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist |
+| `catch-up` | "catch up" | Gets you back into an old thread: closes and cleans up work that is no longer needed, or rebases it and sums up where it stands |
 | `pr-comments` | (automatic) | Formats comments posted on your behalf: review comments (findings with a severity) and answers (fixed / won't fix / question) |
 
-Changes from upstream: `full-stop` is renamed `full-push`, and `leaving-pr-comments` is renamed `pr-comments`, with separate templates for review comments and answers. `babysit-pr` needs `python3` and an authenticated `gh`.
+Changes from upstream: `full-stop` is renamed `full-push`, `sol-loop` is renamed `review-loop`, and `leaving-pr-comments` is renamed `pr-comments`, with separate templates for review comments and answers. `babysit-pr` needs `python3` and an authenticated `gh`.
 
 ### Podman
 
